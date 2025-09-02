@@ -1,5 +1,11 @@
 <script lang="ts">
 	import { Header } from '$lib';
+	import { goto } from '$app/navigation';
+
+	function handleReportClick() {
+		// Navigate to the main map page for incident reporting
+		goto('/');
+	}
 </script>
 
 <svelte:head>
@@ -8,7 +14,7 @@
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">
-	<Header />
+	<Header on:reportClick={handleReportClick} />
 	<main class="flex-1 container mx-auto px-4 py-8">
 	<!-- Hero Section -->
 	<section class="text-center mb-12">

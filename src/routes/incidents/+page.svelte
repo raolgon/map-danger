@@ -1,5 +1,11 @@
 <script lang="ts">
 	import { Header } from '$lib';
+	import { goto } from '$app/navigation';
+
+	function handleReportClick() {
+		// Navigate to the main map page for incident reporting
+		goto('/');
+	}
 
 	// Placeholder data for incidents
 	const incidents = [
@@ -56,7 +62,7 @@
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">
-	<Header />
+	<Header on:reportClick={handleReportClick} />
 	<main class="flex-1 container mx-auto px-4 py-8">
 	<div class="mb-8">
 		<h1 class="text-3xl font-bold mb-4">Reported Incidents</h1>

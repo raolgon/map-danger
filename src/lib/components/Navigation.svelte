@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/stores';
+	import { createEventDispatcher } from 'svelte';
 
 	export let mobile = false;
+	export let showReportButton = true;
+
+	const dispatch = createEventDispatcher();
 
 	// Navigation items based on PRD requirements
 	const navItems = [
@@ -29,8 +33,40 @@
 		}
 		return $page.url.pathname.startsWith(href);
 	}
+
+	function handleReportClick() {
+		dispatch('reportClick');
+	}
 </script>
 
+<!-- Report button - positioned based on screen size -->
+{#if showReportButton}
+	<!-- Desktop: Report button on the left (md and lg screens) -->
+	<li class="hidden md:block md:order-first">
+		<button
+			class="flex items-center gap-2 btn btn-primary btn-sm {mobile ? 'text-sm' : ''}"
+			on:click={handleReportClick}
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				class="h-4 w-4"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"
+				/>
+			</svg>
+			Report
+		</button>
+	</li>
+{/if}
+
+<!-- Navigation items -->
 {#each navItems as item}
 	<li>
 		<a
@@ -56,5 +92,31 @@
 		</a>
 	</li>
 {/each}
+
+<!-- Mobile: Report button below navigation items (sm and default screens) -->
+{#if showReportButton}
+	<li class="block md:hidden">
+		<button
+			class="flex items-center gap-2 btn btn-primary btn-sm w-full justify-center {mobile ? 'text-sm' : ''}"
+			on:click={handleReportClick}
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				class="h-4 w-4"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"
+				/>
+			</svg>
+			Report
+		</button>
+	</li>
+{/if}
 
 

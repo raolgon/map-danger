@@ -44,7 +44,7 @@
 				zoomAnimation: true, // Keep zoom animation as it's smooth
 				markerZoomAnimation: false, // Disable marker animations
 				maxZoom: 18,
-				minZoom: 2
+				minZoom: 1
 			});
 
 			// Add OpenStreetMap tiles with performance optimizations

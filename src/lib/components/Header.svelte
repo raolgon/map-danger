@@ -1,9 +1,17 @@
 <script lang="ts">
 	import Navigation from './Navigation.svelte';
+	import { createEventDispatcher } from 'svelte';
 
 	// Props for customization
 	export let title = 'CommunityMap';
 	export let showNavigation = true;
+	export let showReportButton = true;
+
+	const dispatch = createEventDispatcher();
+
+	function handleReportClick() {
+		dispatch('reportClick');
+	}
 </script>
 
 <header class="navbar bg-base-100 shadow-lg border-b border-base-300 z-50">
@@ -32,7 +40,7 @@
 					tabindex="0"
 					class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow-lg border border-base-300"
 				>
-					<Navigation mobile={true} />
+					<Navigation mobile={true} {showReportButton} on:reportClick={handleReportClick} />
 				</ul>
 			{/if}
 		</div>
@@ -67,31 +75,12 @@
 	{#if showNavigation}
 		<div class="navbar-center hidden lg:flex">
 			<ul class="menu menu-horizontal px-1">
-				<Navigation mobile={false} />
+				<Navigation mobile={false} {showReportButton} on:reportClick={handleReportClick} />
 			</ul>
 		</div>
 	{/if}
 
 	<div class="navbar-end">
-		<!-- Report incident button -->
-		<button class="btn btn-primary btn-sm mr-2">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				class="h-4 w-4 mr-1"
-				fill="none"
-				viewBox="0 0 24 24"
-				stroke="currentColor"
-			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"
-				/>
-			</svg>
-			Report
-		</button>
-
 		<!-- Theme toggle -->
 		<div class="dropdown dropdown-end">
 			<div tabindex="0" role="button" class="btn btn-ghost btn-circle">
